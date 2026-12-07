@@ -30,17 +30,21 @@ Configurações A (HTTP, dados em claro), B (TLS 1.3, dados em claro) e C (propo
 `bench/resultados.jsonl` (por repetição) e `bench/agregado.json` (médias e desvios). O limite de envios por IP é
 desativado na medição (`PORTAL_IP_LIMIT=0`), pois todos os clientes simulados partem do mesmo endereço.
 
+Os limites superiores do intervalo de confiança de 95% da diferença C − B da mediana citados no artigo (5,0%, 3,1% e
+6,8% com 1, 10 e 50 usuários simultâneos) são recalculados a partir de `bench/resultados.jsonl` com:
+```
+python3 bench/ic.py bench/resultados.jsonl      # IC de Welch, cinco repetições por configuração
+```
+
 ## Limites
 Laboratório: SMS, controlador de rede e carga simulados; medições em loopback numa VM de 2 vCPUs compartilhadas com o
-gerador de carga. Não contém dados de nenhum serviço real.
+gerador de carga. Não contém dados de nenhum serviço real. Os números de telefone usados nos testes e nas medições são fictícios (DDD 00).
 
-## Versão v4 do artigo (dezembro de 2026)
-A Tabela 2 do artigo reporta a **média das medianas** por repetição (não a mediana
-simples), com o desvio-padrão entre repetições, e o teste de equivalência:
-```bash
+## Análise complementar: teste de equivalência
+```
 python3 bench/tost.py --saida bench/tost_resultados.json
 ```
-TOST (margem ±10% da média de B, Welch, n = 5): p de equivalência 0,094; 0,235;
-0,313 nas cargas de 1, 10 e 50 usuários — a equivalência **não** foi demonstrada
-em nenhuma carga. Mann-Whitney B vs C: p = 0,42; 0,42; 0,31. Resultados em
-`bench/tost_resultados.json`.
+Calcula, por carga, a média das medianas por repetição e o desvio-padrão, o teste de Mann-Whitney B vs C e o TOST com
+margem de ±10% da média de B (Welch, n = 5). A equivalência entre B e C **não** foi demonstrada em nenhuma carga
+(p de equivalência 0,094; 0,235; 0,313 com 1, 10 e 50 usuários), o que é coerente com o artigo, que só afirma limites
+superiores para o acréscimo de latência.

@@ -51,7 +51,7 @@ _n = [0]
 
 def new_phone():
     _n[0] += 1
-    return f"+55659{_n[0]:08d}"
+    return f"+55009{_n[0]:08d}"
 
 
 def request_otp(c, phone):

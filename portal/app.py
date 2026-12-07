@@ -201,7 +201,7 @@ def current_session(req: Request):
 async def index(req: Request):
     body = ("<p>Acesso gratuito à Internet. Informe seu celular para receber um código de uso único.</p>"
             "<form method='post' action='/otp'>"
-            "<label>Celular <input name='phone' inputmode='tel' autocomplete='tel' placeholder='+5565999999999' required></label>"
+            "<label>Celular <input name='phone' inputmode='tel' autocomplete='tel' placeholder='+55DD9XXXXXXXX' required></label>"
             "<label><input type='checkbox' name='consent' value='1' required> Li e aceito os "
             "<a href='/termos'>termos de uso</a></label><button>Receber código</button></form>")
     return page("Wi-Fi público", body)

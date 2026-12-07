@@ -1,6 +1,6 @@
 """Teste de equivalência (TOST) B vs C por carga, a partir de bench/resultados.jsonl.
 
-Reproduz os números da Tabela 2 do artigo (v4): medianas por repetição (p50_ms),
+Análise complementar ao IC de bench/ic.py: medianas por repetição (p50_ms),
 média das medianas, desvio-padrão, Mann-Whitney B vs C e TOST com margem de
 ±10% da média de B (Welch, n = 5 por configuração). Uso:
     python3 bench/tost.py [--saida bench/tost_resultados.json]
